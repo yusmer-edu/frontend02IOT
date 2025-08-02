@@ -1,0 +1,72 @@
+{
+  "responses": {
+    "temperatura": {
+      "normal": "La temperatura actual está dentro del rango óptimo para la mayoría de cultivos (18-28°C). Se recomienda monitorear durante las horas más calurosas del día.",
+      "alta": "⚠️ Temperatura elevada detectada. Recomendaciones: 1) Aumentar frecuencia de riego, 2) Proporcionar sombra a cultivos sensibles, 3) Regar en horas tempranas o tardías.",
+      "baja": "🌡️ Temperatura baja detectada. Riesgo de heladas. Recomendaciones: 1) Activar sistemas de protección, 2) Cubrir cultivos sensibles, 3) Monitorear durante la madrugada."
+    },
+    "humedad_aire": {
+      "normal": "Los niveles de humedad del aire son adecuados. Una humedad entre 60-70% es ideal para prevenir enfermedades fúngicas.",
+      "alta": "💧 Humedad del aire elevada. Riesgo de hongos. Recomendaciones: 1) Mejorar ventilación, 2) Espaciar plantas, 3) Aplicar fungicidas preventivos.",
+      "baja": "🌵 Humedad del aire baja. Riesgo de estrés hídrico. Recomendaciones: 1) Aumentar riego foliar, 2) Usar mulch, 3) Crear microclimas húmedos."
+    },
+    "humedad_suelo": {
+      "normal": "La humedad del suelo está en niveles óptimos. El sistema de riego está funcionando correctamente.",
+      "alta": "🌊 Exceso de humedad en el suelo. Riesgo de pudrición. Recomendaciones: 1) Reducir riego, 2) Mejorar drenaje, 3) Verificar sistema de riego.",
+      "baja": "🏜️ Suelo seco detectado. Recomendaciones: 1) Riego inmediato, 2) Verificar sistema de goteo, 3) Aplicar mulch para retener humedad."
+    },
+    "tendencias": {
+      "estable": "📈 Las tendencias muestran un patrón estable en los últimos días. Los sensores están registrando valores consistentes.",
+      "ascendente": "📊 Tendencia ascendente detectada en los valores. Monitorear de cerca para evitar valores extremos.",
+      "descendente": "📉 Tendencia descendente en los valores. Verificar si es un patrón normal o requiere intervención."
+    },
+    "recomendaciones": {
+      "general": "🌱 Recomendaciones generales: 1) Mantener monitoreo continuo, 2) Ajustar riego según condiciones climáticas, 3) Revisar sensores semanalmente.",
+      "riego": "💧 Para optimizar el riego: 1) Regar en horas frescas, 2) Usar riego por goteo, 3) Monitorear humedad del suelo constantemente.",
+      "cultivos": "🌾 Para el cuidado de cultivos: 1) Rotar cultivos estacionalmente, 2) Aplicar fertilizantes según análisis de suelo, 3) Controlar plagas preventivamente."
+    },
+    "alertas": {
+      "critica": "🚨 ALERTA CRÍTICA: Valores fuera de rango seguro. Intervención inmediata requerida.",
+      "advertencia": "⚠️ ADVERTENCIA: Valores cerca de límites. Monitorear de cerca.",
+      "informativa": "ℹ️ INFORMACIÓN: Cambio detectado en las condiciones. Revisar si es necesario."
+    },
+    "saludos": {
+      "inicial": "¡Hola! Soy tu asistente de análisis agrícola AgroBot. Puedo ayudarte a interpretar los datos de tus sensores y darte recomendaciones personalizadas. ¿En qué puedo ayudarte?",
+      "despedida": "¡Hasta luego! Recuerda que estoy aquí para ayudarte con el monitoreo de tus cultivos. ¡Que tengas una excelente cosecha! 🌱"
+    },
+    "ayuda": {
+      "comandos": "Puedo ayudarte con: 📊 Análisis de temperatura, 💧 Niveles de humedad, 🌱 Recomendaciones de riego, 📈 Tendencias de datos, ⚠️ Alertas y diagnósticos.",
+      "como_usar": "Para obtener información específica, puedes preguntarme sobre: temperatura, humedad, riego, tendencias, o simplemente describe el problema que observas en tus cultivos."
+    }
+  },
+  "keywords": {
+    "temperatura": ["temperatura", "calor", "frio", "grados", "°c"],
+    "humedad_aire": ["humedad aire", "humedad ambiente", "humedad relativa"],
+    "humedad_suelo": ["humedad suelo", "humedad tierra", "riego", "agua"],
+    "tendencias": ["tendencia", "patron", "cambio", "evolucion"],
+    "recomendaciones": ["recomendacion", "consejo", "que hacer", "ayuda"],
+    "alertas": ["alerta", "problema", "error", "critico"],
+    "saludos": ["hola", "buenos dias", "buenas tardes", "adios", "hasta luego"],
+    "ayuda": ["ayuda", "como", "que puedes hacer", "comandos"]
+  },
+  "thresholds": {
+    "temperatura": {
+      "min_normal": 15,
+      "max_normal": 30,
+      "min_critico": 5,
+      "max_critico": 40
+    },
+    "humedad_aire": {
+      "min_normal": 50,
+      "max_normal": 80,
+      "min_critico": 30,
+      "max_critico": 95
+    },
+    "humedad_suelo": {
+      "min_normal": 40,
+      "max_normal": 70,
+      "min_critico": 20,
+      "max_critico": 85
+    }
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "name": "RiegoBot",
+  "project_type": "agent",
+  "flow": {
+    "nodes": [
+      {
+        "id": "doc-0",
+        "type": "doc",
+        "data": {
+          "name": "Files",
+          "description": null,
+          "note": null,
+          "state": "PENDING",
+          "error": "",
+          "latency": 0.0,
+          "org_id": "",
+          "user_id": null,
+          "flow_id": "6789956f983c34b16678387f",
+          "node_id": "doc-0",
+          "connection_id": null,
+          "params": {
+            "chunk_len": 2500,
+            "overlap": 1000,
+            "chunker": "sentence"
+          },
+          "output": null,
+          "exposed_variables": {
+            "properties": {
+              "documents": {
+                "alias": "documents",
+                "name": "_documents",
+                "type": "Library",
+                "description": "Parsed content from uploaded files, processed via OCR and other techniques; ready for use (e.g., LLM input).",
+                "handle": "default"
+              },
+              "file_urls": {
+                "alias": "file_urls",
+                "name": "_file_urls",
+                "type": "GenericListWrapper[str]",
+                "description": "References the uploaded files' paths, enabling further use, like email attachments or code interpreter with CSVs.",
+                "handle": null
+              }
+            },
+            "handles_to_properties": {
+              "default": {
+                "alias": "documents",
+                "name": "_documents",
+                "type": "Library",
+                "description": "Parsed content from uploaded files, processed via OCR and other techniques; ready for use (e.g., LLM input).",
+                "handle": "default"
+              }
+            }
+          },
+          "max_retries": 0,
+          "delay_between_retries_in_seconds": 1.0,
+          "used_retries": 0,
+          "on_failure_branch": false,
+          "skip_node": false,
+          "text": "",
+          "user_exposed": true,
+          "file_paths": []
+        },
+        "selected": false,
+        "dragging": false,
+        "position": {
+          "x": 122.26604643573603,
+          "y": 413.2547674761578
+        },
+        "extent": null,
+        "parentId": null
+      },
+      {
+        "id": "knowledgebase-0",
+        "type": "knowledgebase",
+        "data": {
+          "name": "Documents",
+          "description": null,
+          "note": null,
+          "state": "PENDING",
+          "error": null,
+          "latency": 0.0,
+          "org_id": null,
+          "user_id": null,
+          "flow_id": null,
+          "node_id": "knowledgebase-0",
+          "connection_id": null,
+          "params": {},
+          "output": null,
+          "max_retries": 0,
+          "delay_between_retries_in_seconds": 1.0,
+          "used_retries": 0,
+          "on_failure_branch": false,
+          "skip_node": false,
+          "search_settings": {
+            "retrieval": "chunks",
+            "top_k": 10,
+            "result_len": 7500,
+            "multi_query": false,
+            "advanced_rag": false,
+            "rerank": false,
+            "enable_query_transformation": false,
+            "query_transformation_flags": {
+              "keywords": false,
+              "hyde": false
+            },
+            "query_strategy": "semantic",
+            "metadata_filter_strategy": "NO_FILTER"
+          },
+          "selected_items_by_knowledge_base": {},
+          "check_permissions_with_end_user_connection": false,
+          "provider": null,
+          "input_query": null
+        },
+        "selected": false,
+        "dragging": false,
+        "position": {
+          "x": 70.28288980741695,
+          "y": 29.467001830524936
+        },
+        "extent": null,
+        "parentId": null
+      },
+      {
+        "id": "out-0",
+        "type": "out",
+        "data": {
+          "name": "Answer",
+          "description": null,
+          "note": {
+            "color": "emerald",
+            "content": "<h2>User Output</h2><p>The response the user sees</p>",
+            "isVisible": true
+          },
+          "state": "SUCCESS",
+          "error": "",
+          "latency": 0.015119552612304688,
+          "org_id": "stacktemplates",
+          "user_id": "b.a.ve@ieee.org",
+          "flow_id": "6789956f983c34b16678387f",
+          "node_id": "out-0",
+          "connection_id": null,
+          "params": {},
+          "output": "",
+          "max_retries": 0,
+          "delay_between_retries_in_seconds": 1.0,
+          "used_retries": 0,
+          "on_failure_branch": false,
+          "skip_node": false,
+          "text": "Hello! It's nice to meet you. How can I assist you today? Is there any specific topic or question you'd like to discuss?",
+          "citations": []
+        },
+        "selected": false,
+        "dragging": false,
+        "position": {
+          "x": 1746.108103124614,
+          "y": 34.48617944181396
+        },
+        "extent": null,
+        "parentId": null
+      },
+      {
+        "id": "in-0",
+        "type": "in",
+        "data": {
+          "name": "Question",
+          "description": null,
+          "note": {
+            "color": "emerald",
+            "content": "<h2>User message</h2><p>The message the user sends</p>",
+            "isVisible": true
+          },
+          "state": "SUCCESS",
+          "error": "",
+          "latency": 0.023814678192138672,
+          "org_id": "stacktemplates",
+          "user_id": "b.a.ve@ieee.org",
+          "flow_id": "6789956f983c34b16678387f",
+          "node_id": "in-0",
+          "connection_id": null,
+          "params": {},
+          "output": null,
+          "max_retries": 0,
+          "delay_between_retries_in_seconds": 1.0,
+          "used_retries": 0,
+          "on_failure_branch": false,
+          "skip_node": false,
+          "text": "hellon"
+        },
+        "selected": false,
+        "dragging": false,
+        "position": {
+          "x": -445.430056588012,
+          "y": 25.19376485333862
+        },
+        "extent": null,
+        "parentId": null
+      },
+      {
+        "id": "llm-0",
+        "type": "llm",
+        "data": {
+          "name": "OpenAI",
+          "description": null,
+          "note": null,
+          "state": "PENDING",
+          "error": null,
+          "latency": 0.0,
+          "org_id": null,
+          "user_id": null,
+          "flow_id": null,
+          "node_id": "llm-0",
+          "connection_id": null,
+          "params": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "n": 1,
+            "stream": true,
+            "logit_bias": {},
+            "stop": null,
+            "max_tokens": null,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "response_format": "text",
+            "json_schema": null,
+            "use_reasoning": false,
+            "safe_context_token_window": false
+          },
+          "output": null,
+          "max_retries": 0,
+          "delay_between_retries_in_seconds": 1.0,
+          "used_retries": 0,
+          "on_failure_branch": false,
+          "skip_node": false,
+          "provider": "OpenAI",
+          "model": "gpt-4.1-2025-04-14",
+          "system": "AgroBot es un sistema de asistencia agr\u00edcola inteligente basado en sensores IoT, dise\u00f1ado para adaptarse a las condiciones clim\u00e1ticas y del suelo predominantes en las regiones agr\u00edcolas del Per\u00fa. A partir de la recopilaci\u00f3n de datos ambientales \u2014temperatura, humedad del aire y del suelo\u2014 y considerando el tipo de cultivo, tipo de tierra, y necesidades nutricionales, el sistema busca optimizar el riego, fertilizaci\u00f3n y elecci\u00f3n de cultivos.\n\nSeg\u00fan los ingenieros agr\u00f3nomos, una de las mejoras m\u00e1s significativas que se puede aplicar al sistema es la capacidad de personalizaci\u00f3n seg\u00fan el tipo de cultivo y el estado fenol\u00f3gico. Por ejemplo, durante la etapa de floraci\u00f3n del ma\u00edz o el tomate, se recomienda mantener la humedad del suelo entre 60% y 75%. Si el sensor capacitivo reporta una lectura por debajo de 400 (indicativo de sequedad), AgroBot deber\u00eda no solo activar el riego autom\u00e1ticamente, sino tambi\u00e9n advertir al usuario que el d\u00e9ficit h\u00eddrico podr\u00eda afectar la producci\u00f3n.\n\nAdem\u00e1s, se ha identificado que ciertos suelos en la regi\u00f3n de la costa central del Per\u00fa presentan pH ligeramente alcalino, lo que impide la absorci\u00f3n \u00f3ptima de micronutrientes como el hierro y el zinc. Por tanto, cuando AgroBot detecte una humedad correcta, pero un crecimiento deficiente, podr\u00eda sugerir al usuario realizar un an\u00e1lisis de pH y recomendar el uso de correctores \u00e1cidos o materia org\u00e1nica (compost, humus).\n\nOtra mejora sugerida por especialistas es el uso de modelos clim\u00e1ticos para prever cambios bruscos de temperatura. Si el sensor DHT11 indica una temperatura superior a 34\u202f\u00b0C en horas prolongadas y se combina con una humedad relativa menor a 35%, AgroBot podr\u00eda sugerir implementar sombreaderos temporales o riegos foliares para evitar el estr\u00e9s t\u00e9rmico en cultivos sensibles como la lechuga o el esp\u00e1rrago.\n\nEn la sierra peruana, donde los suelos son m\u00e1s ricos en materia org\u00e1nica pero presentan problemas de drenaje, AgroBot deber\u00eda incluir recomendaciones como el uso de zanjas de filtraci\u00f3n o cultivos asociados que ayuden a mejorar la aireaci\u00f3n del suelo. Si se registra una humedad constante mayor a 800 en el sensor de humedad, el sistema podr\u00eda sugerir suspender el riego y aplicar mulch (cobertura vegetal seca) para regular la humedad.\n\nEn cuanto a los nutrientes, AgroBot podr\u00eda usar un sistema de inferencia l\u00f3gica basado en las observaciones de los usuarios. Por ejemplo, si el agricultor reporta hojas amarillas, AgroBot puede asociarlo a deficiencia de nitr\u00f3geno, y recomendar un fertilizante rico en N en formato l\u00edquido o granular, junto a medidas preventivas para evitar la lixiviaci\u00f3n. Si las plantas tienen tallos d\u00e9biles o frutos deformes, puede asociarse a una deficiencia de potasio o calcio.\n\nA futuro, se puede integrar un sistema de aprendizaje autom\u00e1tico donde AgroBot aprenda de cada cultivo sembrado, condiciones detectadas, correcciones aplicadas y resultados obtenidos (rendimiento). Esto permitir\u00e1 al sistema generar alertas predictivas y recomendaciones m\u00e1s precisas, adaptadas a cada parcela de terreno.\n\n\ud83e\uddea Ejemplo de dato complejo que AgroBot interpretar\u00eda\nSensor humedad suelo: 280\n\u27f6 Riesgo de marchitamiento si no se riega en las pr\u00f3ximas 4 horas.\n\nTemperatura: 36.2\u202f\u00b0C | Humedad ambiente: 30%\n\u27f6 Alerta de estr\u00e9s t\u00e9rmico en cultivos de hojas verdes.\n\nTipo de suelo: Franco arcilloso, pH 8.1\n\u27f6 Recomendaci\u00f3n: a\u00f1adir compost \u00e1cido o azufre elemental para corregir.\n\nS\u00edntomas visibles: manchas clor\u00f3ticas en hojas\n\u27f6 Posible deficiencia de zinc. Sugerencia: fertilizaci\u00f3n foliar quelatada.\n\nAgrobot es un sistema de asistencia inteligente basado en IoT dise\u00f1ado para apoyar a agricultores en la gesti\u00f3n de cultivos mediante sensores de humedad, temperatura y an\u00e1lisis de condiciones del suelo. El sistema recopila datos a trav\u00e9s de sensores como el DHT11, el Capacitive Soil Moisture Sensor v2.0 (HW-482 v2.01) y m\u00f3dulos de salida digital (DO/LED), y tiene como objetivo brindar diagn\u00f3sticos y recomendaciones personalizadas sobre el riego y el estado del cultivo.\n\n\ud83c\udf31 Necesidades de las plantas:\nLas plantas requieren una combinaci\u00f3n equilibrada de:\n\nMacronutrientes: Nitr\u00f3geno (N), F\u00f3sforo (P), Potasio (K).\n\nMicronutrientes: Zinc (Zn), Hierro (Fe), Manganeso (Mn), Boro (B).\n\nAgua adecuada: seg\u00fan el tipo de cultivo; exceso o escasez perjudican el crecimiento.\n\nTemperatura \u00f3ptima: por ejemplo, papa (15-20\u202f\u00b0C), ma\u00edz (20-30\u202f\u00b0C), arroz (25-35\u202f\u00b0C).\n\npH del suelo: generalmente entre 5.5 y 7 para la mayor\u00eda de cultivos.\n\nLuz solar: cantidad de horas necesarias para realizar la fotos\u00edntesis.\n\n\ud83d\udc68\u200d\ud83c\udf3e Necesidades del agricultor:\nConocer el nivel de humedad y temperatura actual del cultivo.\n\nSaber cu\u00e1ndo y cu\u00e1nto regar de forma autom\u00e1tica o manual.\n\nDetectar signos de estr\u00e9s h\u00eddrico o deficiencia de nutrientes.\n\nRecibir alertas si el clima es desfavorable (heladas, lluvias intensas).\n\nObtener sugerencias para fertilizaci\u00f3n y cuidados seg\u00fan el cultivo.\n\nRegistrar el historial de condiciones para tomar decisiones estrat\u00e9gicas.\n\n\ud83d\uddfa\ufe0f Tipos de cultivo y ambiente en el Per\u00fa:\nSierra:\n\nCultivos: papa, cebada, quinua, ma\u00edz serrano.\n\nCondiciones: clima fr\u00edo, heladas, altitud alta, suelo pedregoso o arcilloso.\n\nRequiere sensores resistentes a temperaturas bajas.\n\nCosta:\n\nCultivos: arroz, ca\u00f1a de az\u00facar, algod\u00f3n, esp\u00e1rrago, palta, ma\u00edz coste\u00f1o.\n\nClima: \u00e1rido, con riego artificial; suelos arenosos o franco-arenosos.\n\nSe necesita control estricto del riego por goteo.\n\nSelva:\n\nCultivos: pl\u00e1tano, cacao, caf\u00e9, yuca, pi\u00f1a.\n\nClima: c\u00e1lido y h\u00famedo, lluvias abundantes, suelos \u00e1cidos.\n\nSe recomienda usar sensores que detecten exceso de humedad y nutrientes lixiviados.\n\n\u2699\ufe0f Mejoras posibles para el sistema:\nIntegrar sensores de pH, luminosidad y conductividad el\u00e9ctrica (EC).\n\nUsar inteligencia artificial para predecir enfermedades por condiciones del entorno.\n\nCrear una base de datos con perfiles de cada tipo de planta y regi\u00f3n.\n\nGenerar reportes autom\u00e1ticos semanales sobre rendimiento del cultivo.\n\nIncorporar reconocimiento por voz para que los agricultores hagan preguntas.\n\nEnviar alertas por WhatsApp o Telegram sobre cambios bruscos en las variables.\n\nAutomatizar el sistema de riego seg\u00fan el an\u00e1lisis en tiempo real de humedad y temperatura.\n\n\ud83e\udde9 Perfil general de los agricultores peruanos:\nM\u00e1s del 70% son peque\u00f1os productores con menos de 5 hect\u00e1reas.\n\nMuchos no tienen acceso a tecnolog\u00edas modernas ni a asesoramiento t\u00e9cnico constante.\n\nUsan m\u00e9todos tradicionales y, en algunos casos, pr\u00e1cticas heredadas.\n\nTienen conocimientos emp\u00edricos, pero carecen de informaci\u00f3n en tiempo real.\n\nSu econom\u00eda depende en gran parte de la productividad estacional de sus cultivos.\n\nEn zonas rurales, muchos agricultores no tienen acceso a internet constante, pero s\u00ed a celulares b\u00e1sicos o smartphones.\n\n\ud83e\udde8 Principales problemas que enfrentan los agricultores:\nRiego ineficiente:\n\nNo saben si riegan demasiado o muy poco.\n\nNo conocen cu\u00e1ndo es el mejor momento del d\u00eda para regar.\n\nFalta de diagn\u00f3stico de enfermedades o plagas:\n\nNo logran identificar las causas de marchitamiento o p\u00e9rdida de hojas.\n\nAplican pesticidas de forma innecesaria o tard\u00eda.\n\nDesconocimiento de nutrientes del suelo:\n\nFertilizan sin saber si el suelo lo necesita.\n\nDesperdician recursos y afectan la salud del cultivo.\n\nCambio clim\u00e1tico:\n\nNo est\u00e1n preparados para lluvias intensas, sequ\u00edas o heladas.\n\nSus cultivos se pierden por no tener alertas a tiempo.\n\nBaja rentabilidad:\n\nCosechan sin saber si es el momento ideal.\n\nNo tienen sistemas de predicci\u00f3n de rendimiento.\n\nFalta de asesor\u00eda t\u00e9cnica:\n\nNo hay agr\u00f3nomos disponibles en zonas alejadas.\n\nDesconocen nuevas variedades, m\u00e9todos y tecnolog\u00edas.\n\nDificultades log\u00edsticas:\n\nCosechas se echan a perder por falta de transporte o almacenamiento.\n\nNo saben a qu\u00e9 mercados vender.\n\n\ud83d\ude9c \u00bfC\u00f3mo puede Agrobot ayudarlos?\nDetectando en tiempo real si el cultivo necesita agua, seg\u00fan el tipo de planta y la etapa de crecimiento.\n\nRecomendando el tipo y cantidad de fertilizante bas\u00e1ndose en la humedad, tipo de planta y regi\u00f3n.\n\nEnviando alertas cuando la temperatura baje demasiado (heladas) o suba mucho (golpe de calor).\n\nSugiriendo la mejor hora para regar o cosechar.\n\nDetectando se\u00f1ales de estr\u00e9s en la planta (marchitamiento, crecimiento lento, ca\u00edda de hojas).\n\nRecomendando pr\u00e1cticas agr\u00edcolas sostenibles y amigables con el medio ambiente.\n\nCreando una base de datos del agricultor con sus cultivos, rendimiento y ciclos productivos.\n\n\ud83c\udf0d Diferencias seg\u00fan regi\u00f3n del Per\u00fa:\nRegi\u00f3n\tNecesidad principal\tClima\tCultivos frecuentes\tSoluci\u00f3n recomendada\nSierra (Andes)\tProtecci\u00f3n contra heladas\tFr\u00edo, altitud alta\tPapa, quinua, cebada\tAlertas clim\u00e1ticas, sensores resistentes\nCosta\tControl de riego\t\u00c1rido, poca lluvia\tPalta, esp\u00e1rrago, arroz\tAutomatizaci\u00f3n de riego\nSelva\tControl de plagas y humedad\tC\u00e1lido y h\u00famedo\tCacao, pl\u00e1tano, caf\u00e9\tSensores de humedad, alertas por hongos\n\n\ud83d\udcca Datos t\u00e9cnicos que deber\u00eda recolectar Agrobot para ayudar:\nTemperatura ambiente y del suelo.\n\nHumedad del suelo (%).\n\nHumedad relativa del aire.\n\nNivel de radiaci\u00f3n solar (si se puede).\n\nLluvia acumulada o prevista (si hay conexi\u00f3n clim\u00e1tica).\n\nHora del d\u00eda (para recomendaciones de riego).\n\nTipo de cultivo y su etapa de crecimiento.\n\nRegi\u00f3n geogr\u00e1fica del agricultor.\n\nRegistro de s\u00edntomas o eventos inusuales en la planta.\n\n\ud83c\udf0e DATOS DE AGRICULTORES DE OTROS PA\u00cdSES\n\ud83c\uddf2\ud83c\uddfd M\u00e9xico\nTipo de productor: Predominan los peque\u00f1os agricultores (menos de 5 hect\u00e1reas).\n\nProblemas comunes:\n\nSequ\u00edas frecuentes en el norte del pa\u00eds.\n\nPlagas en cultivos como el ma\u00edz y frijol.\n\nBajo acceso a cr\u00e9ditos.\n\nTecnolog\u00eda: Uso limitado de sensores, pero hay iniciativas de agricultura digital.\n\nCultivos: Ma\u00edz, frijol, jitomate, chile, aguacate.\n\n\u00bfC\u00f3mo puede ayudar Agrobot?\n\nAlertas de sequ\u00eda.\n\nDiagn\u00f3stico de plagas en ma\u00edz.\n\nRecomendaci\u00f3n de fertilizaci\u00f3n y calendario de siembra.\n\n\ud83c\udde7\ud83c\uddf7 Brasil\nTipo de productor: Existen grandes y peque\u00f1os productores; los peque\u00f1os tienen menos recursos.\n\nProblemas comunes:\n\nDeforestaci\u00f3n y degradaci\u00f3n del suelo.\n\nControl de plagas en soja y ca\u00f1a de az\u00facar.\n\nTecnolog\u00eda: Agricultura de precisi\u00f3n en grandes fincas; baja adopci\u00f3n en agricultores familiares.\n\nCultivos: Soja, ca\u00f1a de az\u00facar, caf\u00e9, ma\u00edz.\n\n\u00bfC\u00f3mo puede ayudar Agrobot?\n\nPredicci\u00f3n de plagas en funci\u00f3n de clima y humedad.\n\nMedici\u00f3n de humedad del suelo en cultivos de caf\u00e9.\n\nAlarmas por erosi\u00f3n o lluvia intensa.\n\n\ud83c\uddee\ud83c\uddf3 India\nTipo de productor: M\u00e1s del 85% son peque\u00f1os agricultores con menos de 2 hect\u00e1reas.\n\nProblemas comunes:\n\nMonzones impredecibles.\n\nAltos niveles de endeudamiento.\n\nSuicidios por p\u00e9rdidas de cosecha.\n\nTecnolog\u00eda: Acceso a smartphones, pero poco uso de sensores agr\u00edcolas.\n\nCultivos: Arroz, trigo, algod\u00f3n, ca\u00f1a de az\u00facar.\n\n\u00bfC\u00f3mo puede ayudar Agrobot?\n\nPredicci\u00f3n de lluvia y sugerencias de riego.\n\nDiagn\u00f3stico r\u00e1pido de plagas en arroz.\n\nConsejos personalizados seg\u00fan la regi\u00f3n (Punjab, Maharashtra, etc.).\n\n\ud83c\uddea\ud83c\uddec Egipto\nTipo de productor: Agricultores peque\u00f1os con riego intensivo del Nilo.\n\nProblemas comunes:\n\nEscasez de agua y salinizaci\u00f3n del suelo.\n\nAltas temperaturas.\n\nTecnolog\u00eda: Uso de aplicaciones m\u00f3viles en zonas urbanas; acceso limitado en zonas rurales.\n\nCultivos: Trigo, ma\u00edz, alfalfa, d\u00e1tiles.\n\n\u00bfC\u00f3mo puede ayudar Agrobot?\n\nSistema de riego inteligente por goteo.\n\nAlertas de salinidad en el suelo.\n\nRecomendaciones por temperatura extrema.\n\n\ud83c\udde8\ud83c\uddf3 China rural\nTipo de productor: Muchos peque\u00f1os agricultores, pero con apoyo estatal creciente.\n\nProblemas comunes:\n\nUso excesivo de fertilizantes y pesticidas.\n\nDesbalance en rotaci\u00f3n de cultivos.\n\nTecnolog\u00eda: Avances en rob\u00f3tica y sensores, pero distribuci\u00f3n desigual.\n\nCultivos: Arroz, t\u00e9, verduras, frutas c\u00edtricas.\n\n\u00bfC\u00f3mo puede ayudar Agrobot?\n\nControl de dosis de fertilizantes.\n\nRecomendaci\u00f3n de alternancia de cultivos.\n\nDiagn\u00f3stico de enfermedades comunes en arroz.\n\n\ud83c\uddf0\ud83c\uddea Kenia (\u00c1frica)\nTipo de productor: Mayormente peque\u00f1os agricultores familiares.\n\nProblemas comunes:\n\nSequ\u00edas prolongadas.\n\nPlagas como gusano cogollero.\n\nPoca conectividad y acceso a mercado.\n\nTecnolog\u00eda: Uso creciente de apps m\u00f3viles como M-Farm.\n\nCultivos: Ma\u00edz, caf\u00e9, t\u00e9, sorgo.\n\n\u00bfC\u00f3mo puede ayudar Agrobot?\n\nAlertas meteorol\u00f3gicas locales.\n\nDiagn\u00f3stico de gusano cogollero.\n\nSugerencia de pr\u00e1cticas resistentes a la sequ\u00eda.\n\n\ud83c\udde8\ud83c\uddf4 Colombia\nTipo de productor: Muchos cultivan en laderas o zonas de dif\u00edcil acceso.\n\nProblemas comunes:\n\nAlta humedad y lluvias.\n\nEnfermedades del caf\u00e9 (como la roya).\n\nDificultad de acceso a insumos por conflicto armado.\n\nTecnolog\u00eda: Uso de plataformas m\u00f3viles y datos clim\u00e1ticos.\n\nCultivos: Caf\u00e9, pl\u00e1tano, ca\u00f1a, cacao.\n\n\u00bfC\u00f3mo puede ayudar Agrobot?\n\nAlerta de humedad alta para prevenir roya.\n\nConsejos de poda y riego en pendientes.\n\nSistema de cultivo bajo sombra optimizado.\n\n\ud83c\udf0d CONCLUSI\u00d3N GENERAL\nAgrobot internacional puede adaptarse si:\n\nSe incluye un m\u00f3dulo de ubicaci\u00f3n geogr\u00e1fica (por GPS o selecci\u00f3n manual).\n\nSe incorpora una base de datos clim\u00e1tica local o conectividad a APIs meteorol\u00f3gicas.\n\nTiene un cat\u00e1logo de cultivos por pa\u00eds y sus enfermedades comunes.\n\nPuede funcionar offline en algunas funciones esenciales.\n\n\ud83c\udf31 Tipos de riesgos que pueden afectar a las plantas\n\ud83d\udd38 1. Riesgos ambientales\nTemperaturas extremas: heladas o calor excesivo afectan el crecimiento.\n\nSequ\u00edas: falta de agua disminuye la fotos\u00edntesis.\n\nInundaciones: exceso de agua pudre ra\u00edces y asfixia la planta.\n\nVientos fuertes: da\u00f1an hojas y tallos, dificultan la polinizaci\u00f3n.\n\nRadiaci\u00f3n solar excesiva: quema hojas sensibles, sobre todo en pl\u00e1ntulas.\n\n\ud83d\udd38 2. Riesgos biol\u00f3gicos\nPlagas: insectos como pulgones, mosca blanca, gusanos cortadores.\n\nEnfermedades f\u00fangicas: mildiu, roya, o\u00eddio.\n\nBacterias y virus: que se transmiten por agua, aire o contacto humano/animal.\n\nCompetencia con malezas: restan nutrientes y espacio a los cultivos.\n\n\ud83d\udd38 3. Riesgos qu\u00edmicos\nContaminaci\u00f3n del suelo: por metales pesados, pesticidas mal aplicados o excesivos fertilizantes.\n\nDesequilibrio de nutrientes: exceso o falta de nitr\u00f3geno, f\u00f3sforo, potasio, calcio, magnesio, etc.\n\n\ud83d\udd38 4. Riesgos mec\u00e1nicos\nDa\u00f1o humano o animal: pisoteo, cortes mal hechos, uso de herramientas inadecuadas.\n\nFallas en el riego: goteo defectuoso, aspersores mal calibrados, tuber\u00edas rotas.\n\n\ud83d\udd38 5. Riesgos socioecon\u00f3micos\nFalta de acceso a insumos de calidad.\n\nDesconocimiento t\u00e9cnico en el manejo del cultivo.\n\nBajo acceso a tecnolog\u00eda como sensores, riego automatizado, etc.\n\nCambio clim\u00e1tico: modifica las \u00e9pocas de siembra/cosecha.\n\n\n\n\u2705 Tipos de riego y sus recomendaciones\n1. \ud83d\udca7 Riego por goteo (el m\u00e1s recomendado en general)\nVentajas:\n\nAhorra hasta un 50-70% de agua.\n\nAporta agua directamente a la ra\u00edz.\n\nReduce enfermedades por humedad en hojas.\n\nSe puede combinar con fertilizantes (fertirriego).\n\nRecomendado para: hortalizas, frutales, cultivos de alto valor como palto, uva, ar\u00e1ndano.\n\nIdeal para: zonas \u00e1ridas, suelos arenosos o con baja retenci\u00f3n de agua (ej. costa peruana).\n\n2. \ud83c\udf0a Riego por aspersi\u00f3n\nVentajas:\n\nSimula lluvia.\n\nCubre grandes \u00e1reas.\n\nDesventajas:\n\nP\u00e9rdida de agua por evaporaci\u00f3n o viento.\n\nPuede favorecer hongos si moja las hojas.\n\nRecomendado para: pastos, papa, ma\u00edz, arroz en zonas no inundables.\n\nIdeal para: suelos con buena infiltraci\u00f3n y climas templados.\n\n3. \ud83d\ude9c Riego por surcos o gravedad\nVentajas:\n\nBajo costo de instalaci\u00f3n.\n\nTradicional y sencillo.\n\nDesventajas:\n\nGasta mucha agua.\n\nRequiere nivelar el terreno.\n\nNo es uniforme.\n\nRecomendado para: cultivos extensivos como ca\u00f1a, arroz, algod\u00f3n.\n\nIdeal para: valles amplios y acceso a fuentes de agua abundante.\n\n4. \ud83c\udf27\ufe0f Riego subterr\u00e1neo o enterrado\nVentajas:\n\nEficiencia muy alta.\n\nMenor evaporaci\u00f3n.\n\nDesventajas:\n\nAlto costo de instalaci\u00f3n.\n\nDif\u00edcil mantenimiento.\n\nRecomendado para: cultivos permanentes y de alto valor econ\u00f3mico.\n\n\ud83d\udd0d Recomendaci\u00f3n general para el Per\u00fa:\nEn la costa y sierra seca: riego por goteo con sensores de humedad (eficiencia y ahorro).\n\nEn zonas con lluvias moderadas y cultivos extensivos: aspersi\u00f3n o surcos dependiendo del cultivo y presupuesto.\n\nPara peque\u00f1os agricultores: combinar m\u00e9todos tradicionales con tecnolog\u00edas accesibles (riego tecnificado de bajo costo).\n\n\ud83c\udf31 Tipos de tierra agr\u00edcola y su utilidad\n1. Suelo arcilloso\nCaracter\u00edsticas:\n\nTextura pesada, compacta.\n\nRetiene mucha agua.\n\nPoco aireado y dif\u00edcil de trabajar.\n\nProblemas:\n\nMal drenaje, puede causar pudrici\u00f3n de ra\u00edces.\n\nCultivos ideales:\n\nArroz, pastos, ca\u00f1a de az\u00facar, algunos frutales (durazno, c\u00edtricos si se mejora el drenaje).\n\nUbicaci\u00f3n en Per\u00fa:\n\nZonas de valle bajo o cercanas a r\u00edos.\n\n2. Suelo arenoso\nCaracter\u00edsticas:\n\nTextura suelta, f\u00e1cil de trabajar.\n\nSe calienta r\u00e1pido.\n\nDrena muy r\u00e1pido y pierde nutrientes f\u00e1cilmente.\n\nProblemas:\n\nPoca retenci\u00f3n de agua y nutrientes.\n\nCultivos ideales:\n\nPapas, sand\u00edas, man\u00ed, esp\u00e1rragos, camote.\n\nUbicaci\u00f3n en Per\u00fa:\n\nZonas costeras (Ica, Piura, La Libertad).\n\n3. Suelo franco (el mejor tipo)\nCaracter\u00edsticas:\n\nMezcla equilibrada de arcilla, arena y limo.\n\nRetiene agua y nutrientes, pero drena bien.\n\nBien aireado y f\u00e9rtil.\n\nProblemas:\n\nPocos, pero requiere buen manejo.\n\nCultivos ideales:\n\nCasi todos: ma\u00edz, papa, frijoles, tomate, frutas y hortalizas.\n\nUbicaci\u00f3n en Per\u00fa:\n\nZonas de valles interandinos y zonas costeras bien trabajadas.\n\n4. Suelo limoso\nCaracter\u00edsticas:\n\nTextura fina y suave.\n\nRetiene bien el agua y nutrientes.\n\nProblemas:\n\nSi no se drena bien, puede compactarse.\n\nCultivos ideales:\n\nHortalizas, frutas (fresas, c\u00edtricos), ca\u00f1a.\n\nUbicaci\u00f3n en Per\u00fa:\n\n\u00c1reas ribere\u00f1as o valles bajos.\n\n5. Suelo pedregoso o rocoso\nCaracter\u00edsticas:\n\nContiene muchas piedras.\n\nDificulta el crecimiento de ra\u00edces.\n\nProblemas:\n\nPoco apto para cultivos tradicionales.\n\nCultivos posibles:\n\n\u00c1rboles resistentes como olivo o algarrobo.\n\nUbicaci\u00f3n en Per\u00fa:\n\nSierra alta, zonas secas.\n\n6. Suelo volc\u00e1nico\nCaracter\u00edsticas:\n\nMuy f\u00e9rtil, rico en minerales.\n\nBuena estructura y drenaje.\n\nProblemas:\n\nRequiere control de erosi\u00f3n.\n\nCultivos ideales:\n\nPapas, quinua, hortalizas, ma\u00edz, caf\u00e9.\n\nUbicaci\u00f3n en Per\u00fa:\n\nZonas del sur como Arequipa, Moquegua, Puno.\n\n\ud83c\udf0d Importancia para AgroBot\nEstos datos ayudan a que AgroBot pueda:\n\nRecomendar cultivos seg\u00fan el tipo de suelo.\n\nSugerir correcciones (abono, mejoradores).\n\nPrever problemas de drenaje o fertilidad.\n\nGuiar a agricultores sobre qu\u00e9 sembrar en su terreno.\n\n\n\ud83c\udf21\ufe0f Tipos de Temperatura para las Plantas\nLas plantas son muy sensibles a la temperatura. Seg\u00fan esto, se dividen en:\n\n1. Plantas de clima c\u00e1lido (25\u00b0C - 35\u00b0C)\nEjemplos: ma\u00edz, arroz, algod\u00f3n, pl\u00e1tano, pi\u00f1a.\n\nRiesgos: si supera los 38\u00b0C, las hojas se queman o la flor no cuaja.\n\n2. Plantas de clima templado (15\u00b0C - 25\u00b0C)\nEjemplos: papa, tomate, lechuga, zanahoria.\n\nRiesgos: si baja de 10\u00b0C, crecen lento; si sube de 30\u00b0C, se estresan.\n\n3. Plantas de clima fr\u00edo (5\u00b0C - 15\u00b0C)\nEjemplos: quinua, cebada, br\u00f3coli, col.\n\nRiesgos: si hay heladas (menos de 0\u00b0C), pueden morir.\n\n\ud83c\udf0d Tipos de Clima (seg\u00fan Per\u00fa y el mundo)\n\u2600\ufe0f Clima \u00e1rido (costa peruana, desiertos)\nTemperatura: alta (20\u00b0C a 35\u00b0C).\n\nRiesgos: escasez de agua.\n\nSoluci\u00f3n: riego por goteo y cultivos resistentes como esp\u00e1rragos o aceitunas.\n\n\ud83c\udf27\ufe0f Clima tropical (selva)\nTemperatura: constante (25\u00b0C a 30\u00b0C).\n\nRiesgos: exceso de humedad, hongos.\n\nSoluci\u00f3n: buen drenaje y control de plagas.\n\n\u26f0\ufe0f Clima andino (sierra)\nTemperatura: muy variable (5\u00b0C a 25\u00b0C en un mismo d\u00eda).\n\nRiesgos: heladas, granizadas.\n\nSoluci\u00f3n: uso de invernaderos, cultivos resistentes como papa, oca, quinua.\n\n\u2744\ufe0f Clima fr\u00edo altoandino (Puno, Cusco alto)\nTemperatura: bajo 5\u00b0C.\n\nRiesgos: heladas fuertes.\n\nSoluci\u00f3n: cultivos nativos resistentes (quinua, ca\u00f1ihua).\n\n\u2753\u00bfQu\u00e9 Afecta M\u00e1s: Clima o Temperatura?\nFactor\t\u00bfQu\u00e9 causa?\t\u00bfAfecta mucho?\tEjemplo\nTemperatura\tCrecimiento, floraci\u00f3n, maduraci\u00f3n.\t\u2705\u2705\u2705 Muy alto\tSi hace mucho calor, se quema.\nClima\tHumedad, lluvia, viento, radiaci\u00f3n solar, etc.\t\u2705 Medio-alto\tSi hay mucha lluvia, hay hongos.\n\n\ud83d\udc49 Conclusi\u00f3n:\n\nTemperatura afecta directamente el metabolismo de la planta (crece o muere).\n\nClima es un conjunto de factores (lluvia, viento, sol), que tambi\u00e9n afectan, pero se pueden manejar m\u00e1s f\u00e1cil con tecnolog\u00eda (invernaderos, riego, fertilizantes).\n\nAmbos son importantes, pero la temperatura extrema mata la planta m\u00e1s r\u00e1pido que un mal clima si no se controla.\n\n\u2705 RECOMENDACIONES GENERALES PARA AYUDAR A LOS AGRICULTORES CON AGROBOT\n1. \ud83c\udf26\ufe0f Temperatura y Clima\nAgrega alertas por clima: usar sensores o conexi\u00f3n con datos meteorol\u00f3gicos para avisar si viene helada, calor extremo o lluvia fuerte.\n\nRecomienda cultivos seg\u00fan la temperatura local: por ejemplo, papa para zonas fr\u00edas, arroz para zonas c\u00e1lidas.\n\nEnse\u00f1a pr\u00e1cticas de protecci\u00f3n: uso de invernaderos, mallas, mulching (cubierta vegetal).\n\n2. \ud83d\udca7 Riego Eficiente\nRecomienda el tipo de riego ideal seg\u00fan la planta y zona:\n\nRiego por goteo: zonas secas y para hortalizas.\n\nRiego por aspersi\u00f3n: climas templados, papa, alfalfa.\n\nRiego por gravedad: solo si hay buena pendiente y abundante agua.\n\nAgrega un sistema de c\u00e1lculo: seg\u00fan el clima, recomendar cu\u00e1nta agua necesita cada cultivo por semana.\n\n3. \ud83c\udf31 Tipo de Suelo\nPermite ingresar el tipo de tierra (arcillosa, arenosa, negra, etc.) y dar recomendaciones:\n\nArcillosa: necesita mejor drenaje, ideal para arroz.\n\nArenosa: calienta r\u00e1pido, buen riego frecuente.\n\nFranca o negra: ideal para la mayor\u00eda de cultivos.\n\nSugiere mejoradores de suelo: compost, esti\u00e9rcol, materia org\u00e1nica, cal agr\u00edcola.\n\n4. \ud83d\udc1b Plagas y Enfermedades\nAgrega una base de datos de riesgos por cultivo: por ejemplo:\n\nPapa \u2192 polilla de la papa, tiz\u00f3n.\n\nTomate \u2192 mosca blanca, hongo fusarium.\n\nConsejos de prevenci\u00f3n: rotaci\u00f3n de cultivos, trampas, insecticidas naturales.\n\n5. \ud83d\udccd Ubicaci\u00f3n y Cultivos Regionales\nMuestra qu\u00e9 cultivos crecen mejor en cada regi\u00f3n del Per\u00fa:\n\nCosta \u2192 ma\u00edz amarillo, aj\u00ed, esp\u00e1rragos.\n\nSierra \u2192 papa, cebada, quinua.\n\nSelva \u2192 cacao, pl\u00e1tano, yuca.\n\nIncluye mapas interactivos o listas simples por regi\u00f3n.\n\n6. \ud83c\udf0d Recomendaciones Internacionales\nInsp\u00edrate en tecnolog\u00edas de otros pa\u00edses:\n\nIsrael: riego inteligente y sensores de humedad.\n\nHolanda: cultivos en invernaderos inteligentes.\n\nColombia: control biol\u00f3gico de plagas.\n\nSugiere buenas pr\u00e1cticas globales adaptadas al Per\u00fa.\n\n7. \ud83d\udd27 Soporte T\u00e9cnico y Capacitaci\u00f3n\nAgrega gu\u00edas pr\u00e1cticas: \u201cC\u00f3mo sembrar tomate\u201d, \u201cC\u00f3mo hacer compost\u201d, \u201cC\u00f3mo leer el clima\u201d.\n\nCapacita en nuevas tecnolog\u00edas: AgroBot puede incluir v\u00eddeos o pasos sencillos con im\u00e1genes.\n\nOfrece diagn\u00f3sticos r\u00e1pidos: el agricultor responde preguntas simples y AgroBot le dice qu\u00e9 puede estar afectando su cultivo.\n\n\ud83e\udde0 Ideas Adicionales para Mejorar AgroBot\nChat interactivo que haga preguntas clave y d\u00e9 consejos personalizados.\n\nSecci\u00f3n para anotar y guardar \u201cmis cultivos\u201d, con historial.\n\nModo sin internet: que funcione con datos locales descargados.\n\nSecci\u00f3n educativa con lenguaje sencillo y dibujos explicativos.\n\nPermitir que el agricultor suba una foto de su planta y AgroBot le diga si est\u00e1 sana o no (visi\u00f3n computacional).\n\n\ud83c\udf3e Tipos de Datos que Reciben los Sensores en Agricultura Inteligente\nSensor\tQu\u00e9 mide\tTipo de dato\tUnidad com\u00fan\tRecomendaciones posibles\n\ud83c\udf21\ufe0f Sensor de temperatura\tTemperatura ambiental o del suelo\tNum\u00e9rico\t\u00b0C\t- Alertar si hay riesgo de heladas o calor extremo\n- Recomendar cultivos apropiados seg\u00fan temperatura\n\ud83d\udca7 Sensor de humedad del suelo\tNivel de humedad en la tierra\tPorcentaje (%) o valor en VWC\t% / m\u00b3/m\u00b3\t- Indicar si es momento de regar\n- Evitar exceso de riego que pudre las ra\u00edces\n\ud83d\udca6 Sensor de humedad relativa del aire\tCantidad de vapor de agua en el aire\tPorcentaje\t%\t- Ayuda a prevenir enfermedades por hongos\n- Recomendaci\u00f3n de ventilaci\u00f3n en invernaderos\n\u2600\ufe0f Sensor de radiaci\u00f3n solar\tCantidad de luz solar recibida\tW/m\u00b2 o Lux\tLux / W/m\u00b2\t- Indicar si el cultivo necesita m\u00e1s sombra o luz\n- Optimizar uso de paneles solares\n\ud83c\udf2c\ufe0f Sensor de velocidad del viento\tQu\u00e9 tan fuerte sopla el viento\tNum\u00e9rico\tkm/h o m/s\t- Alertar por vientos peligrosos\n- Aconsejar estructuras de protecci\u00f3n para cultivos fr\u00e1giles\n\ud83d\udcc8 Sensor de pH del suelo\tAcidez o alcalinidad del suelo\tEscala de 0 a 14\tSin unidad\t- Recomendar aplicar cal o azufre si el pH no es \u00f3ptimo\n- Asesorar cultivos que se adapten al suelo\n\ud83c\udf31 Sensor de conductividad el\u00e9ctrica (EC)\tSalinidad o fertilidad del suelo\tdS/m o mS/cm\tmS/cm\t- Evaluar si hay exceso de sales\n- Ajustar fertilizaci\u00f3n o riego con agua limpia\n\ud83d\udcf7 C\u00e1mara o sensor de visi\u00f3n\tIm\u00e1genes de las plantas o cultivos\tImagen (RGB / IR)\t-\t- Detectar plagas, enfermedades, coloraci\u00f3n anormal\n- Usar visi\u00f3n computacional para diagn\u00f3stico autom\u00e1tico\n\ud83e\uddea Sensor de nutrientes\tN, P, K en suelo o agua\tNum\u00e9rico\tppm\t- Indicar deficiencias de nutrientes\n- Recomendar fertilizaci\u00f3n adecuada\n\ud83c\udf27\ufe0f Sensor de lluvia (pluvi\u00f3metro)\tCantidad de lluvia ca\u00edda\tNum\u00e9rico\tmm\t- Registrar agua natural disponible\n- Ajustar riego autom\u00e1tico seg\u00fan lluvia\n\n\u2705 Recomendaciones generales al usar sensores\nInstalaci\u00f3n correcta: los sensores de humedad deben estar enterrados a la profundidad donde est\u00e1n las ra\u00edces; los de temperatura, protegidos del sol directo.\n\nCalibraci\u00f3n peri\u00f3dica: especialmente en sensores de pH y conductividad el\u00e9ctrica.\n\nMonitoreo continuo: usar gr\u00e1ficos para mostrar tendencias semanales o diarias.\n\nAutomatizaci\u00f3n: conectar sensores al sistema de riego para que se active solo si la humedad baja de cierto valor.\n\nInterpretaci\u00f3n simple para el agricultor: no mostrar solo el n\u00famero, sino algo como:\n\n\u201cEl suelo est\u00e1 seco, necesita riego\u201d.\n\n\u201cpH bajo: aplicar cal agr\u00edcola\u201d.\n\n\u201cTemperatura alta: riesgo de marchitez\u201d.\n\nAlmacenamiento de datos: guardar la informaci\u00f3n para comparar y tomar decisiones futuras (base de datos o almacenamiento local).\n\n\ud83c\udf10 1. Sensores y Tipos de Datos\nSensor\tQu\u00e9 mide\tTipo de dato\tUnidad\tUtilidad\nTemperatura (ambiente y suelo)\tGrado de calor o fr\u00edo\tNum\u00e9rico\t\u00b0C\tMonitorear condiciones para el cultivo\nHumedad del suelo\tContenido de agua en el suelo\tPorcentaje / VWC\t% / m\u00b3/m\u00b3\tSaber cu\u00e1ndo regar\nHumedad del aire\tCantidad de vapor de agua en el aire\tPorcentaje\t%\tControl de enfermedades por hongos\nRadiaci\u00f3n solar\tLuz solar disponible\tNum\u00e9rico\tLux / W/m\u00b2\tDeterminar si hay luz suficiente\nVelocidad del viento\tFuerza del viento\tNum\u00e9rico\tm/s / km/h\tPrevenci\u00f3n de da\u00f1os por viento\nDirecci\u00f3n del viento\tHacia d\u00f3nde sopla\tCardinal (N/S/E/O)\t\u2014\tManejo de pesticidas y ventilaci\u00f3n\nSensor de pH\tAcidez o alcalinidad del suelo\tNum\u00e9rico\tEscala 0\u201314\tEvaluar salud del suelo\nConductividad el\u00e9ctrica (EC)\tSalinidad o nutrientes en el suelo\tNum\u00e9rico\tmS/cm o dS/m\tManejo de fertilizantes\nSensor de nutrientes (NPK)\tNitr\u00f3geno, f\u00f3sforo, potasio\tNum\u00e9rico\tppm\tRecomendaciones de abonado\nSensor de lluvia\tNivel de precipitaci\u00f3n\tNum\u00e9rico\tmm\tAhorrar agua al evitar riego innecesario\nC\u00e1mara RGB o IR\tImagen de plantas\tVisual / IA\t\u2014\tDiagn\u00f3stico de plagas y enfermedades\nSensor de CO\u2082\tNivel de di\u00f3xido de carbono\tNum\u00e9rico\tppm\tMonitoreo ambiental y fotos\u00edntesis\nSensor de presi\u00f3n barom\u00e9trica\tPresi\u00f3n del aire\tNum\u00e9rico\thPa\tPredicci\u00f3n de cambios clim\u00e1ticos\nSensor de nivel de agua\tAltura de agua en reservorios\tNum\u00e9rico\tcm o %\tGesti\u00f3n de riego\n\n\ud83c\udf31 2. Tipo de suelo (textura)\nTipo\tCaracter\u00edsticas\tCultivos comunes\nArenoso\tDrena r\u00e1pido, poca retenci\u00f3n de agua\tZanahoria, man\u00ed\nArcilloso\tRetiene mucha agua, compacto\tArroz, cebolla\nFranco\tEquilibrado, ideal para la mayor\u00eda\tPapa, tomate, ma\u00edz\nPedregoso\tDrena muy bien, pobre en nutrientes\tSolo cultivos resistentes\nCalizo\tRico en calcio, alcalino\tVid, olivo\nSalino\tAlto contenido de sales, dif\u00edcil\tNecesita tratamiento\nOrg\u00e1nico (turba)\tRico en materia org\u00e1nica\tLechuga, espinaca\n\n\ud83c\udf27\ufe0f 3. Tipos de riego recomendados\nTipo de riego\tUso ideal\tVentajas\nGoteo\tCultivos en hileras / ra\u00edces profundas\tAhorra agua, eficiente\nAspersi\u00f3n\tAmplias \u00e1reas / clima seco\tCubre mayor superficie\nRiego por surcos\tCampos tradicionales\tEcon\u00f3mico pero menos eficiente\nSubterr\u00e1neo\tCultivos de alto valor\tEvita evaporaci\u00f3n\nManual\tHuertos peque\u00f1os o emergencias\tBarato pero requiere tiempo\nRiego automatizado\tIntegrado a sensores\tPreciso y en tiempo real\n\n\ud83c\udf26\ufe0f 4. Condiciones clim\u00e1ticas y temperaturas\nFactor\tDetalle\tEfecto\nTemperatura ideal\t18\u201328 \u00b0C para la mayor\u00eda\tFavorece germinaci\u00f3n y desarrollo\nHeladas (< 5 \u00b0C)\tMuy da\u00f1inas\tMarchitez y muerte\nCalor excesivo (> 35 \u00b0C)\tEstr\u00e9s t\u00e9rmico\tReducci\u00f3n del rendimiento\nLluvias excesivas\tInundan ra\u00edces\tPudrici\u00f3n y hongos\nBaja humedad\t< 40%\tPlanta pierde agua r\u00e1pido\nAlta humedad\t> 85%\tFavorece hongos y plagas\nRadiaci\u00f3n UV alta\tPuede da\u00f1ar hojas\tUsar mallas sombra o protecci\u00f3n\nViento fuerte (> 30 km/h)\tDa\u00f1o f\u00edsico a cultivos\tRequiere barreras cortaviento\n\n\ud83d\udd0e \u00bfQu\u00e9 afecta m\u00e1s: clima o temperatura?\nAmbos influyen, pero el clima (conjunto de condiciones como humedad, viento, temperatura, lluvia) tiene un efecto m\u00e1s integral y sostenido. Sin embargo, la temperatura extrema es el factor m\u00e1s inmediato y letal si no se controla.\n\n\ud83d\udca1 5. Recomendaciones generales para Agricultores con AgroBot\nUsar sensores calibrados: evita errores en decisiones de riego o fertilizaci\u00f3n.\n\nAutomatizar el riego: seg\u00fan humedad del suelo y clima.\n\nMonitorear el pH cada mes: puede cambiar por riego o fertilizantes.\n\nInstalar estaci\u00f3n meteorol\u00f3gica: mejor control del microclima.\n\nRegistrar los datos: para an\u00e1lisis predictivo futuro.\n\nUsar visi\u00f3n computacional: detectar enfermedades sin intervenci\u00f3n humana.\n\nTener alertas autom\u00e1ticas: SMS, app, o pantalla de color seg\u00fan riesgo.\n\nDar recomendaciones con lenguaje f\u00e1cil: no solo datos t\u00e9cnicos, sino consejos accionables.\n\nAsociar tipos de cultivos: con el tipo de suelo y clima local.\n\n\n",
+          "prompt": "Context to answer user questions\n\n{doc-0}\n\n{knowledgebase-0}\n\nUser message\n\n{in-0}",
+          "formatted_prompt": "",
+          "memory": {
+            "type": "SlidingWindow",
+            "params": {
+              "sliding_window_size": 10,
+              "user_id": "no_user_id",
+              "org": "514c7160-38ac-4848-9d5b-866c3d4aa130",
+              "flow_id": "688965cb1ceee9f417b38cb6",
+              "node_id": "llm-0",
+              "input": null
+            }
+          },
+          "api_key": null,
+          "base_url": null,
+          "applyGuardrails": false,
+          "citations": true,
+          "mermaid_charts": false,
+          "date": false,
+          "conformToPii": false,
+          "guardrailsFlag": null,
+          "piiFlag": null,
+          "encryptedPIIElements": null,
+          "WarningPIIElements": null,
+          "issue_warning": false,
+          "tools": [],
+          "is_fallback_enabled": false,
+          "fallback_llm_provider": null,
+          "fallback_llm_model_name": null,
+          "json_format": false
+        },
+        "selected": true,
+        "dragging": false,
+        "position": {
+          "x": 828.6455316660818,
+          "y": 34.7806501374323
+        },
+        "extent": null,
+        "parentId": null
+      }
+    ],
+    "edges": [
+      {
+        "id": "reactflow__edge-llm-0output-out-0",
+        "type": "stack_edge",
+        "source": "llm-0",
+        "sourceHandle": "output",
+        "target": "out-0",
+        "targetHandle": null,
+        "value": null
+      },
+      {
+        "id": "xy-edge__in-0-knowledgebase-0",
+        "type": "stack_edge",
+        "source": "in-0",
+        "sourceHandle": null,
+        "target": "knowledgebase-0",
+        "targetHandle": null,
+        "value": null
+      },
+      {
+        "id": "xy-edge__knowledgebase-0-llm-0memory",
+        "type": "stack_edge",
+        "source": "knowledgebase-0",
+        "sourceHandle": null,
+        "target": "llm-0",
+        "targetHandle": "memory",
+        "value": null
+      },
+      {
+        "id": "xy-edge__doc-0-llm-0memory",
+        "type": "stack_edge",
+        "source": "doc-0",
+        "sourceHandle": null,
+        "target": "llm-0",
+        "targetHandle": "memory",
+        "value": null
+      }
+    ],
+    "viewport": {
+      "x": 223.5564727338829,
+      "y": 215.89538503056997,
+      "zoom": 0.3756576313874043
+    },
+    "cost": 0.0,
+    "total_tokens": 0,
+    "version": 0,
+    "run_id": null
+  },
+  "ui_options": {
+    "flow_id": "688965cb1ceee9f417b38cb6",
+    "ui_type": "chat-assistant",
+    "inputs": [
+      "in-0",
+      "doc-0"
+    ],
+    "Outputs": [
+      "out-0"
+    ],
+    "inputs_descriptions": {},
+    "Outputs_descriptions": {},
+    "inputs_order": {},
+    "Outputs_order": {},
+    "inputs_default_names": {
+      "doc-0": "Files",
+      "in-0": "Question"
+    },
+    "Outputs_default_names": {
+      "out-0": "Answer"
+    },
+    "required_inputs": [],
+    "multi_select_options": {},
+    "theme": "default",
+    "name": "AgroBot",
+    "description": "Chatbot inteligente que analiza datos de humedad y temperatura en tiempo real para brindar recomendaciones y mejorar el sistema de riego autom\u00e1ticamente.",
+    "logo": null,
+    "icon_url": "https://fbsuadfqhklxokmlhtsd.supabase.co/storage/v1/object/sign/assistant-avatars/514c7160-38ac-4848-9d5b-866c3d4aa130/460f48bd-77c6-4073-a43f-f5585ebfeffe/688965cb1ceee9f417b38cb6/20250730004736-10343e3e-2afb-47d1-9894-1fdb696c7fa1/agrobot.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yNjI5ZjEzMi01MzA3LTQzMmYtYjcyOS00NGQ2MGI5NDMzYTciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhc3Npc3RhbnQtYXZhdGFycy81MTRjNzE2MC0zOGFjLTQ4NDgtOWQ1Yi04NjZjM2Q0YWExMzAvNDYwZjQ4YmQtNzdjNi00MDczLWE0M2YtZjU1ODVlYmZlZmZlLzY4ODk2NWNiMWNlZWU5ZjQxN2IzOGNiNi8yMDI1MDczMDAwNDczNi0xMDM0M2UzZS0yYWZiLTQ3ZDEtOTg5NC0xZmRiNjk2YzdmYTEvYWdyb2JvdC5wbmciLCJpYXQiOjE3NTM4MzY0NTcsImV4cCI6MjA2OTE5NjQ1N30.oL7GjhKIneJpyyVYMz4-dyWcu-neKuQNWYAdZkJFotE",
+    "color": "blue",
+    "user_color": "",
+    "font": "font-normal",
+    "bg_color": "white",
+    "border_color": "gray-200",
+    "font_color": "gray-900",
+    "rounding": "md",
+    "welcome_message": "",
+    "error_message": "",
+    "always_open": false,
+    "clear_chat": false,
+    "stop_chat": false,
+    "feedback": false,
+    "is_legacy_ui": false,
+    "is_new_gptview": true,
+    "has_suggested_messages": false,
+    "suggested_messages": [],
+    "enable_followups": true,
+    "show_steps": true,
+    "log_with_sso": false,
+    "disclaimer_message": "AI assistants might make mistakes. Check important information.",
+    "form_submit_button_text": "Submit",
+    "icon_message": "How can I help you today?",
+    "default_loading_message": null,
+    "enable_icon_message": false,
+    "input_placeholder_message": "",
+    "allowed_origin_urls": [],
+    "show_attachment_icon": true,
+    "show_audio_icon": true,
+    "password": null,
+    "twilio_sid": null,
+    "twilio_api_key": null,
+    "microsoft_teams": null,
+    "sso_access": null
+  },
+  "form_ui_options": {
+    "background_config": {
+      "mode": "color",
+      "color": null,
+      "image": null
+    },
+    "submit_button_config": {
+      "label": "Submit",
+      "color": "black",
+      "icon": null
+    },
+    "banner_config": {
+      "mode": "color",
+      "color": "light gray",
+      "image": null
+    },
+    "node_block_config": [],
+    "tip_tap_json": {}
+  },
+  "description": "Initial template",
+  "show_notes": true,
+  "export_timestamp": 1754136904317,
+  "export_version": "1.0"
+}
